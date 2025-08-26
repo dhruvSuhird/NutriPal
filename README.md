@@ -16,28 +16,51 @@ NutriPal is a SwiftUI-based iOS app for tracking daily nutrition, logging meals,
 
 ```
 NutriPal/
-├── ContentView.swift
-├── NutriPalApp.swift
-├── Assets.xcassets/
-├── Models/
-├── Persistence/
-├── Services/
-├── ViewModels/
-├── Views/
+├── App/
+│   ├── ContentView.swift
+│   └── NutriPalApp.swift
+├── Core/
+│   ├── Models/
+│   ├── Persistence/
+│   ├── Services/
+│   └── ViewModels/
+├── Features/
+│   ├── Dashboard/
+│   ├── History/
+│   ├── MealLog/
+│   ├── Onboarding/
+│   ├── Search/
+│   └── Settings/
+├── Resources/
+│   └── Assets.xcassets/
+├── Shared/
+│   ├── Components/
+│   ├── Extensions/
+│   └── Utilities/
 └── ...
 ```
 
-- **Models/**: Data models (e.g., `FoodItem`, `LoggedFood`, `UserProfile`)
-- **Persistence/**: Data persistence logic ([`PersistenceManager`](NutriPal/Persistence/PersistenceManager.swift))
-- **Services/**: API integrations ([`FatSecretAPI`](NutriPal/Services/FatSecretAPI.swift), [`HealthKitManager`](NutriPal/Services/HealthKitManager.swift))
-- **ViewModels/**: State management for views
-- **Views/**: SwiftUI views for all app screens
+- **App/**: Main app entry point and root view
+- **Core/**: Core business logic and data layer
+  - **Models/**: Data models (e.g., `FoodItem`, `LoggedFood`, `UserProfile`)
+  - **Persistence/**: Data persistence logic ([`PersistenceManager`](NutriPal/Core/Persistence/PersistenceManager.swift))
+  - **Services/**: API integrations ([`FatSecretAPI`](NutriPal/Core/Services/FatSecretAPI.swift), [`HealthKitManager`](NutriPal/Core/Services/HealthKitManager.swift))
+  - **ViewModels/**: State management for views
+- **Features/**: Feature-based UI organization
+  - **Dashboard/**: Macro dashboard and progress views
+  - **History/**: Nutrition history and trends
+  - **MealLog/**: Meal logging functionality
+  - **Onboarding/**: User onboarding flow
+  - **Search/**: Food search and nutrition facts
+  - **Settings/**: App settings and user preferences
+- **Resources/**: App assets and resources
+- **Shared/**: Reusable components, extensions, and utilities
 
 ## Getting Started
 
 1. **Clone the repository:**
    ```sh
-   git clone https://github.com/yourusername/NutriPal.git
+   git clone https://github.com/dhruvSuhird/NutriPal.git
    cd NutriPal
    ```
 
@@ -46,7 +69,7 @@ NutriPal/
 
 3. **FatSecret API Setup:**
    - Register for a FatSecret developer account.
-   - Add your `clientId` and `clientSecret` in [`FatSecretAPI`](NutriPal/Services/FatSecretAPI.swift).
+   - Add your `clientId` and `clientSecret` in [`FatSecretAPI`](NutriPal/Core/Services/FatSecretAPI.swift).
 
 4. **Build and Run:**
    - Select a simulator or device and run the app.
